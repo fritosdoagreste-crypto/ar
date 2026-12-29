@@ -1,0 +1,23 @@
+/* Fonte, ícones e ajustes para celular */
+body,button,input,textarea,.ck,.product-copy h1,h1,h2,h3{font-family:'Figtree',system-ui,sans-serif!important}
+html{-webkit-text-size-adjust:100%}
+body{overflow-wrap:break-word}
+.ic{width:1.35rem;height:1.35rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mode .ic{display:inline-block;vertical-align:-.3em;margin-right:.45rem;color:#1554aa}
+.correios{width:2rem!important;height:2rem!important;object-fit:contain;margin-left:auto}
+.offer-payment{display:flex;align-items:center}
+.offer-payment .correios{margin-left:0}
+a.cta{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.legal{width:100%;text-align:center;padding:0 1rem 1rem;margin:0}
+@media(max-width:640px){
+ h1,h2,h3{text-wrap:balance}
+ .intro h1{font-size:clamp(1.7rem,7.6vw,2.4rem)!important;line-height:1.12!important;letter-spacing:-.025em!important}
+ .article-body h2{font-size:1.35rem;line-height:1.2;letter-spacing:-.015em}
+ .summary{font-size:1rem}
+ .article-body{font-size:1.0625rem}
+ .article-body .callout{font-size:.92rem;line-height:1.45}
+}
+@media(max-width:420px){
+ .offers{grid-template-columns:1fr!important}
+ .offer-title,.offer-tags{min-height:0!important}
+}

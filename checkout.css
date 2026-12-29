@@ -1,0 +1,34 @@
+body{margin:0;background:#ededed;color:#222;font-size:1rem;line-height:1.45}
+*{box-sizing:border-box}
+.ck-top{background:#fff;border-bottom:3px solid #ffd400;display:flex;justify-content:space-between;padding:1rem max(1rem,calc(50% - 17rem))}
+.ck-top a{color:#1554aa;text-decoration:none;font-weight:700}
+.ck{max-width:36rem;margin:0 auto;padding:.75rem .75rem 2rem}
+.box{background:#fff;border-radius:.6rem;padding:1rem;margin-bottom:.75rem;box-shadow:0 1px 3px #0002}
+.box h2{font-size:1.15rem;margin:0 0 .75rem}
+.ck-item{display:flex;gap:.9rem;align-items:center}
+.ck-item img{width:5rem;height:5rem;object-fit:contain}
+.ck-item h1{font-size:1rem;margin:0}
+.ck-item p{font-size:1.4rem;font-weight:800;margin:.25rem 0 0}
+label{display:block;font-weight:600;font-size:.9rem;margin-bottom:.65rem}
+input:not([type=radio]),textarea{display:block;width:100%;margin-top:.25rem;padding:.75rem;border:1px solid #bbb;border-radius:.4rem;font:inherit;font-size:1rem}
+.row{display:grid;grid-template-columns:1fr 1.4fr;gap:.6rem}
+.row.uf{grid-template-columns:1fr 5rem}
+.pay{display:flex;gap:.65rem;align-items:center;border:1px solid #ccc;border-radius:.5rem;padding:.9rem}
+.pay:has(:checked){border-color:#1554aa;background:#eef5ff}
+.sum div{display:flex;justify-content:space-between;gap:1rem;padding:.3rem 0}
+.sum dd{margin:0;text-align:right}
+.total{font-size:1.25rem;font-weight:800;border-top:1px solid #ddd}
+.buy{display:block;width:100%;border:0;border-radius:.45rem;background:#00843d;color:#fff;font:inherit;font-weight:800;text-align:center;text-decoration:none;padding:.95rem;margin-top:.6rem;cursor:pointer}
+.zap{background:#1554aa}
+.secure{display:flex;justify-content:center;align-items:center;gap:.4rem;color:#555;margin:.75rem 0 0}
+.ck-brand{font-size:1.4rem;font-weight:900;letter-spacing:-.04em;color:#10284a}
+.ck-brand b{color:#164fc1}
+.hint{color:#555;margin:0 0 .75rem}
+.pay strong{margin-left:auto}
+.pay input{flex:none}
+.flags{display:block;width:100%;max-width:13rem;height:auto;margin:.5rem auto 0;border-radius:.4rem}
+.frete-logo{width:2.25rem;height:2.25rem;object-fit:contain;flex:none}
+.ck-top{align-items:center;gap:.75rem;padding-inline:max(.75rem,calc(50% - 17.25rem))}
+.ck-safe{display:flex;align-items:center;gap:.35rem;color:#00843d;font-weight:700;font-size:.85rem}
+#qr{display:flex;justify-content:center;margin-bottom:.75rem}
+.buy:disabled{opacity:.6}
