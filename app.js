@@ -11,6 +11,39 @@ const $ = s => app.querySelector(s);
 let atual = '';
 history.scrollRestoration = 'manual';
 
+// Rola até o ponto certo e corrige se imagens ou fontes carregarem depois e empurrarem a tela
+let soltar = () => {};
+function focar(el, block = 'start') {
+  soltar();
+  const ir = () => el.isConnected && el.scrollIntoView({ behavior: 'instant', block });
+  const obs = new ResizeObserver(ir);
+  const toques = ['touchstart', 'wheel', 'mousedown', 'keydown'];
+  soltar = () => { obs.disconnect(); clearTimeout(limite); toques.forEach(n => removeEventListener(n, soltar)); };
+  const limite = setTimeout(() => soltar(), 3000);
+  toques.forEach(n => addEventListener(n, soltar, { passive: true }));
+  obs.observe(app);
+  ir();
+}
+
+// Cronômetro de 10 minutos (continua de onde parou se a página for recarregada)
+let fim = 0;
+function relogio() {
+  const el = $('#timer');
+  if (!el) return;
+  const s = Math.max(0, Math.ceil((fim - Date.now()) / 1000));
+  const texto = s ? `Finalize sua compra em <strong>${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}</strong>` : '<strong>Finalize sua compra agora para garantir o desconto.</strong>';
+  if (el.innerHTML !== texto) el.innerHTML = texto;
+}
+function iniciarRelogio() {
+  if (!fim) {
+    try { fim = Number(sessionStorage.getItem('fim')); } catch {}
+    if (!fim) fim = Date.now() + 10 * 60 * 1000;
+    try { sessionStorage.setItem('fim', fim); } catch {}
+  }
+  relogio();
+}
+setInterval(relogio, 500);
+
 function render() {
   let [rota, alvo] = location.hash.slice(1).split('/');
   if (!TITULOS[rota]) rota = 'materia';
@@ -21,10 +54,12 @@ function render() {
     document.title = TITULOS[rota];
     app.replaceChildren(document.querySelector('#t-' + rota).content.cloneNode(true));
     if (rota === 'loja') loja();
-    if (rota === 'checkout') checkout(OFERTAS[alvo] ? alvo : '1');
+    if (rota === 'checkout') { checkout(OFERTAS[alvo] ? alvo : '1'); iniciarRelogio(); }
     scrollTo({ top: 0, behavior: 'instant' });
   }
-  if (rota !== 'checkout' && alvo) document.getElementById(alvo)?.scrollIntoView({ behavior: 'instant' });
+  const secao = rota !== 'checkout' && alvo && document.getElementById(alvo);
+  if (secao) focar(secao);
+  else soltar();
 }
 
 function loja() {
@@ -147,14 +182,18 @@ function checkout(id) {
       if (!resposta.ok) throw new Error(p.erro);
       if (d.pag === 'pix') {
         if (!p.pix) throw new Error('O código Pix não foi gerado. Tente novamente.');
-        r.innerHTML = `<h2>Pague com Pix: ${real(total)}</h2><div id="qr"></div><textarea readonly rows="4" id="pix-code"></textarea><button type="button" class="buy" id="copiar">Copiar código Pix</button><p class="hint">A confirmação aparece aqui depois do pagamento.</p>`;
+        r.innerHTML = `<h2>Pague com Pix: ${real(total)}</h2><div id="qr"></div><textarea readonly rows="3" id="pix-code"></textarea><button type="button" class="buy" id="copiar">Copiar código Pix</button><p class="hint">A confirmação aparece aqui depois do pagamento.</p>`;
         $('#pix-code').value = p.pix;
         if (window.QRCode) new QRCode($('#qr'), { text: p.pix, width: 208, height: 208, correctLevel: QRCode.CorrectLevel.M });
         $('#copiar').onclick = async ev => {
           try { await navigator.clipboard.writeText(p.pix); ev.target.textContent = 'Código copiado'; }
           catch { $('#pix-code').select(); }
         };
+        botao.disabled = false;
+        botao.textContent = 'Finalizar pedido';
+        document.activeElement?.blur();
         acompanhar(p.id);
+        return focar(r, 'center');
       } else if (APROVADO.includes(p.status)) aviso('Pagamento aprovado', 'Recebemos seu pedido e vamos preparar o envio pelos Correios.');
       else if (FALHOU.includes(p.status)) aviso('Cartão recusado', 'Confira os dados, tente outro cartão ou pague com Pix.');
       else { aviso('Pagamento em análise', 'Aguarde a confirmação nesta tela.'); acompanhar(p.id); }
@@ -168,5 +207,10 @@ function checkout(id) {
   };
 }
 addEventListener('hashchange', render);
+// Tocar de novo no mesmo botão também leva até a seção
+addEventListener('click', e => {
+  const link = e.target.closest('a[href^="#"]');
+  if (link && link.getAttribute('href') === location.hash) { e.preventDefault(); render(); }
+});
 render();
 })();
