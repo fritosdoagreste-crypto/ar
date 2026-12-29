@@ -32,3 +32,9 @@ input:not([type=radio]),textarea{display:block;width:100%;margin-top:.25rem;padd
 .ck-safe{display:flex;align-items:center;gap:.35rem;color:#00843d;font-weight:700;font-size:.85rem}
 #qr{display:flex;justify-content:center;margin-bottom:.75rem}
 .buy:disabled{opacity:.6}
+.timer{margin:0 0 .75rem;padding:.7rem;text-align:center;background:#fff6cc;border:1px solid #f0d455;border-radius:.6rem}
+.timer strong{font-variant-numeric:tabular-nums}
+#ck-result{text-align:center}
+#qr{min-height:208px;align-items:center}
+#qr img,#qr canvas{margin:0 auto}
+#pix-code{resize:none;font-size:.85rem}
